@@ -1,8 +1,6 @@
 ﻿// For more information see https://aka.ms/fsharp-console-apps
-open LibGraphs
+open LibGraphs.Tools
 
-type Edge = {Src: int
-             Dst: int}
 
 let graph = [[ {Src= 1; Dst= 2}; {Src= 1; Dst= 5}];
              [{Src= 2; Dst= 1}; {Src= 2; Dst= 3}];
@@ -11,9 +9,9 @@ let graph = [[ {Src= 1; Dst= 2}; {Src= 1; Dst= 5}];
              [{Src= 5; Dst= 1};  {Src= 5; Dst= 4}]]
 
 
-graph|> List.map(fun edges -> edges |> List.fold(fun acc  e ->  acc + 1 ) 0 )|> printfn "%A "
+let edges = countEdges graph
 
-printfn "Hello from F#"
+printfn "There is %d edges" edges
 
 
 
