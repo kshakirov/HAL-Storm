@@ -19,12 +19,11 @@ module Tools =
 
     let rec reachableNodes graph  acc  (nodeIds : list<int>) : list<int> =
         printfn " acc %A nodeIds %A" acc nodeIds
-        let newAcc = 
-                    match nodeIds with
-                        | [] -> acc
-                        | _ -> List.append nodeIds acc
-        let newNodeIds = nodeIds |> List.map (walkFromNode graph) |>  List.fold(fun acc e ->  List.append e acc) []
-        reachableNodes graph newAcc newNodeIds
+        
+        match nodeIds with
+            | [] -> acc
+            | _ -> nodeIds |>  List.map (walkFromNode graph) |>  List.fold(fun acc e ->  List.append e acc) [] |>
+                    reachableNodes graph (List.append nodeIds acc)
 //        newAcc
                 //nodeIds |> List.map( fun l ->  walkFromNode graph l) 
         
