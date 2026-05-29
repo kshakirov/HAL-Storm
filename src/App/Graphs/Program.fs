@@ -5,7 +5,7 @@ open LibGraphs.Tools
 let graph = [[ {Src= 1; Dst= 2}; {Src= 1; Dst= 5}];
              [ {Src= 2; Dst= 3}];
              [ {Src= 3; Dst= 4}];
-             [ {Src= 4; Dst= 5}];
+             [ {Src= 4; Dst= 10}];
              [{Src= 5; Dst= 6};  {Src= 5; Dst= 7}]]
 
 
