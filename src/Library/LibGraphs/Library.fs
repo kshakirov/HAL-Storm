@@ -23,7 +23,7 @@ module Tools =
         match nodeIds with
             | [] -> acc
             | _ -> nodeIds |>  List.map (walkFromNode graph) |>  List.fold(fun acc e ->  List.append e acc) [] |>
-                    reachableNodes graph (List.append nodeIds acc)
+                    reachableNodes graph (List.append acc nodeIds)
 //        newAcc
                 //nodeIds |> List.map( fun l ->  walkFromNode graph l) 
         
