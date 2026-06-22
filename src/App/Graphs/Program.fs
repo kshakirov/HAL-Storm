@@ -1,5 +1,6 @@
 ﻿// For more information see https://aka.ms/fsharp-console-apps
 open LibGraphs.Tools
+open LibGraphs.FileTree
 
 
 let graph = [[ {Src= 1; Dst= 2}; {Src= 1; Dst= 5}];
@@ -21,5 +22,5 @@ let all = reachableNodes graph [] [1]
 
 printfn "%A" all
 
-
+printfn "%A"( findFile "/home/kshakirov/Projects/fsharp_coding")
 

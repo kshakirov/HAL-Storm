@@ -1,4 +1,6 @@
 ﻿namespace LibGraphs
+open System.IO
+
 
 module Say =
     let hello name =
@@ -27,5 +29,20 @@ module Tools =
 //        newAcc
                 //nodeIds |> List.map( fun l ->  walkFromNode graph l) 
         
-    
+
+        
+module FileTree =
+    let rec findFile  dirName =
+
+        printfn "Dirname %s \n" dirName
+        let dirs = Directory.GetDirectories(dirName)
+        //printfn "%A" dirs
+        let count = dirs |> Seq.map(fun d -> findFile (Path.Combine(dirName,d)))|> Seq.fold(fun acc f -> f + acc) 100
+
+        let files = Directory.GetFiles(dirName)
+        printfn "%A" files
+        let countfIles = files        |> Seq.length
+        printfn "count is %d" count
+        count + countfIles
+
         
