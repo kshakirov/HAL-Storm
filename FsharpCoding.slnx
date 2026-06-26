@@ -1,9 +1,11 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/App/">
+    <Project Path="src/App/FsharpServer/FsharpServer.fsproj" />
     <Project Path="src/App/Graphs/Graphs.fsproj" />
   </Folder>
   <Folder Name="/src/Library/">
+    <Project Path="src/Library/LibFshaprServer/LibFshaprServer.fsproj" />
     <Project Path="src/Library/LibGraphs/LibGraphs.fsproj" />
   </Folder>
 </Solution>
