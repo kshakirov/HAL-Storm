@@ -2,8 +2,18 @@ open System
 open System.Net
 open System.Net.Sockets
 open System.Text
+open System.Net.Http
 
-printfn "tell me"
+let sendHttpReq (url: string) =
+    printfn "Sending .."
+    task {
+     let client = new HttpClient()
+     let! response = client.GetStringAsync(url)
+     printfn "Response : %A " response
+     
+    }
+    
+    
 
 let startClient (host: string) (port: int) = task {
     // 1. Resolve host and set up endpoint
@@ -34,5 +44,6 @@ let startClient (host: string) (port: int) = task {
 }
 
 
-let result = startClient "localhost" 8080
-result.Result
+//let result = startClient "localhost" 8080
+//result.Result
+sendHttpReq "http://localhost:8080/test1" |> Async.AwaitTask |> Async.RunSynchronously  

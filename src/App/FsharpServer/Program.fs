@@ -22,13 +22,16 @@ let connectionHandler (clientSocket:Socket)  =  task {
                     else
                         // Decode text and output to console
                         let message = Encoding.UTF8.GetString(buffer, 0, bytesReceived)
-                        printfn "[Server] Received: %s" message
+                        printfn "%A" message
 
                         // Echo response back
-                        let responseBytes = Encoding.UTF8.GetBytes($"Echo: {message}")
-                        let! _ = clientSocket.SendAsync(ReadOnlyMemory<byte>(responseBytes), SocketFlags.None)
+                        let responseBytes = Encoding.UTF8.GetBytes("HTTP/1.1 200 OK \r\n\r\n")
+                        let! status = clientSocket.SendAsync(ReadOnlyMemory<byte>(responseBytes), SocketFlags.None)
+                        let!_ = clientSocket.DisconnectAsync(true)
+                        //clientSocket.Close()
+                        
                         ()
-            }
+            } 
 
 
 
