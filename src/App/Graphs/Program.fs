@@ -22,5 +22,5 @@ let all = reachableNodes graph [] [1]
 
 printfn "%A" all
 
-printfn "%A"( findFile "/home/kshakirov/Projects/fsharp_coding")
+//printfn "%A"( findFile "/home/kshakirov/Projects/fsharp_coding")
 
